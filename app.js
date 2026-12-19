@@ -16,7 +16,18 @@ function clearPageMomentum() {
 
 document.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  if (event.target.closest('a[href^="#"]')) clearPageMomentum();
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  clearPageMomentum();
+
+  // ScrollTrigger refreshes on load and can interrupt a long native smooth scroll.
+  if (document.readyState !== 'complete' && link.closest('.header, .site-menu') &&
+      (link.hash === '#process' || link.hash === '#vacancy-catalog')) {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    requestAnimationFrame(() => { root.style.scrollBehavior = previous; });
+  }
 });
 window.addEventListener('popstate', clearPageMomentum);
 
