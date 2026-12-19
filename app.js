@@ -14,6 +14,29 @@ function clearPageMomentum() {
   pageScroll?.start();
 }
 
+// Late fonts or a ScrollTrigger refresh can move the target after a menu jump.
+function keepHeaderTarget(hash) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const cancel = () => controller.abort();
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, cancel, { signal, passive: true });
+  }
+  window.addEventListener('load', async () => {
+    await document.fonts.ready;
+    // Wait until the browser has painted the refreshed layout.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (signal.aborted) return;
+    cancel();
+    if (location.hash !== hash) return;
+    const target = document.querySelector(hash);
+    const top = target.querySelector('h2').getBoundingClientRect().top;
+    if (top < header.offsetHeight || top > innerHeight / 2) {
+      target.scrollIntoView({ behavior: 'instant' });
+    }
+  }, { signal, once: true });
+}
+
 document.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   const link = event.target.closest('a[href^="#"]');
@@ -27,6 +50,7 @@ document.addEventListener('click', (event) => {
     const previous = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';
     requestAnimationFrame(() => { root.style.scrollBehavior = previous; });
+    keepHeaderTarget(link.hash);
   }
 });
 window.addEventListener('popstate', clearPageMomentum);
