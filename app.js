@@ -88,7 +88,8 @@ const jobArrows = [...document.querySelectorAll('[data-job-move]')];
 const gallery = document.createElement('div');
 const previousJobNumber = document.createElement('span');
 const jobPhotos = slides.map((slide) => slide.querySelector('img'));
-const jobStep = () => Math.round(innerHeight * 1.08);
+// The first and last cards are also visible while the stage enters and leaves.
+const jobStep = () => Math.round(innerHeight * .72);
 let selectedJob = -1;
 let jobScroll = null;
 let jobTransition = null;
@@ -237,23 +238,6 @@ stage.addEventListener('touchend', (event) => {
   touchStart = null;
   if (Math.abs(x) > 46 && Math.abs(y) < Math.abs(x) * .65) jumpToJob(selectedJob + (x < 0 ? 1 : -1));
 }, { passive: true });
-
-const applyDialog = document.querySelector('#apply-dialog');
-const applyTitle = document.querySelector('#apply-title');
-function openApplication(title) {
-  applyTitle.textContent = title;
-  showDialog(applyDialog);
-}
-
-stage.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-apply]');
-  if (button) openApplication(button.closest('[data-job]').querySelector('h3').textContent.trim());
-});
-applyDialog.addEventListener('click', (event) => {
-  if (event.target !== applyDialog) return;
-  const box = applyDialog.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) applyDialog.close();
-});
 
 const vacancyPanel = document.querySelector('#vacancy-catalog');
 const vacancyForm = vacancyPanel.querySelector('.vacancy-filters');
@@ -442,11 +426,10 @@ function createVacancyCard({ title, city, institution, schedule, salary }) {
     else field.remove();
   });
 
-  const action = document.createElement('button');
+  const action = document.createElement('a');
   action.className = 'pill button-secondary';
-  action.type = 'button';
-  action.dataset.catalogApply = '';
-  action.textContent = 'Откликнуться';
+  action.href = '#step-apply';
+  action.textContent = 'Как откликнуться';
   action.setAttribute('aria-label', `${action.textContent} — ${title}, ${city}`);
   card.append(action);
   return card;
@@ -571,12 +554,6 @@ new ResizeObserver(() => {
   updateVacancyCount();
 }).observe(vacancyResults);
 filterVacancies();
-vacancyResults.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-catalog-apply]');
-  if (!button) return;
-  button.focus({ preventScroll: true });
-  openApplication(button.closest('.vacancy-card').querySelector('h3').textContent);
-});
 
 const cityArrows = [...document.querySelectorAll('[data-city-move]')];
 let activeCity = 0;
@@ -889,14 +866,14 @@ if (motion && scrollTrigger) {
   });
 
   contexts.add('(min-width: 841px) and (min-height: 630px) and (prefers-reduced-motion: no-preference)', () => {
-    const getDistance = () => Math.round(jobStep() * (slides.length - 1 + .74));
+    const getDistance = () => jobStep() * (slides.length - 1);
     const resizeTrack = () => track.style.setProperty('--job-track-height', (stage.offsetHeight + getDistance() + 20) + 'px');
     resizeTrack();
     track.classList.add('is-scroll');
 
     function updateJobs(trigger, animate) {
       const position = trigger.progress * (trigger.end - trigger.start) / jobStep();
-      selectJob(Math.floor(position + .24), animate);
+      selectJob(Math.round(position), animate);
     }
 
     jobScroll = scrollTrigger.create({
