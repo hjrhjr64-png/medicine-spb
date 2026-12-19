@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1748ad">
+  <meta name="description" content="Интерактивный прототип карьерного сайта для медиков Петербурга. Выберите район и график работы. Вакансии, суммы выплат и новости вымышлены.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Медицина Санкт-Петербурга — дизайн-концепт Артёма Кузина</title>
+  <link rel="canonical" href="https://hjrhjr64-png.github.io/medicine-spb/">
+  <link rel="icon" href="assets/acrylic-heart.webp" type="image/webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Медицина Санкт-Петербурга — дизайн-концепт Артёма Кузина">
+  <meta property="og:description" content="Интерактивный прототип карьерного сайта для медиков Петербурга. Выберите район и график работы. Вакансии, суммы выплат и новости вымышлены.">
+  <meta property="og:url" content="https://hjrhjr64-png.github.io/medicine-spb/">
+  <meta property="og:image" content="https://hjrhjr64-png.github.io/medicine-spb/assets/cover.jpg">
+  <meta property="og:image:alt" content="Медицина Санкт-Петербурга. Концепция карьерного сайта">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/acrylic-heart.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="assets/ScrollTrigger.min.js"></script>
+  <script defer src="assets/lenis.min.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="heart.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header">
+    <div class="header-inner shell">
+      <a class="brand" href="#top" aria-label="Медицина Санкт-Петербурга, главная"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Медицина<br>Санкт-Петербурга</span></a>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#jobs">Вакансии</a>
+        <a href="#support">Меры поддержки</a>
+        <a href="#clinics">Медорганизации</a>
+        <a href="#faq">Частые вопросы</a>
+        <a href="#news">Новости</a>
+      </nav>
+      <a class="header-contact pill header-cta" href="#contact"><span class="header-cta-label">Связаться</span><span class="header-cta-mark" aria-hidden="true"></span></a>
+      <button class="menu-toggle" id="menu-button" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="site-menu"><span aria-hidden="true"></span>Меню</button>
+    </div>
+  </header>
+  <dialog class="site-menu" id="site-menu" aria-label="Меню сайта" data-lenis-prevent>
+    <div class="site-menu-top shell">
+      <a class="brand" href="#top" aria-label="Медицина Санкт-Петербурга, главная"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Медицина<br>Санкт-Петербурга</span></a>
+      <form method="dialog"><button class="menu-toggle menu-close" type="submit" autofocus>Закрыть <span aria-hidden="true"></span></button></form>
+    </div>
+    <nav class="site-menu-links shell" aria-label="Основная навигация">
+      <a href="#jobs">Вакансии</a>
+      <a href="#support">Меры поддержки</a>
+      <a href="#clinics">Медорганизации</a>
+      <a href="#faq">Частые вопросы</a>
+      <a href="#news">Новости</a>
+      <a class="pill header-cta" href="#contact"><span class="header-cta-label">Связаться</span><span class="header-cta-mark" aria-hidden="true"></span></a>
+    </nav>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy shell">
+        <p class="demo-label">Дизайн-концепт · Вакансии и выплаты вымышлены</p>
+        <h1 id="hero-title"><span class="hero-mask"><span>Санкт-Петербург</span></span> <span class="hero-mask"><span>приглашает <em>врачей</em></span></span></h1>
+        <p class="hero-description">Вакансии для врачей и среднего медперсонала.<br> Меры поддержки, помощь с жильём и работа рядом с домом.</p>
+        <a class="pill button-primary button-primary-light hero-cta" href="#jobs">Смотреть вакансии</a>
+        <div class="hero-notes">
+          <p class="hero-note">Врачи <span>от 160 000 ₽</span></p>
+          <p class="hero-note">Медперсонал <span>от 88 000 ₽</span></p>
+        </div>
+      </div>
+      <figure class="hero-object">
+        <div class="hero-art">
+          <img src="assets/acrylic-heart.webp" alt="" width="1328" height="1172" fetchpriority="high">
+          <div class="hero-viewer" role="region" aria-label="Интерактивная модель сердца" aria-describedby="heart-keys">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <span id="heart-keys" hidden>Используйте стрелки для поворота и Home для возврата в исходное положение.</span>
+      </figure>
+    </section>
+
+    <section class="intro shell" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <div class="intro-heading" data-reveal>
+          <p class="eyebrow">Карьера в здравоохранении</p>
+          <h2 id="intro-title">Начните <em>новый этап.</em></h2>
+        </div>
+        <p class="lead" data-ink>Найдите работу по специальности в Санкт-Петербурге. Выберите удобный район и узнайте, какая поддержка доступна при трудоустройстве.</p>
+      </div>
+      <div class="metrics" aria-label="Меры поддержки в цифрах">
+        <article data-reveal><p class="metric" aria-label="До полутора миллионов рублей"><span data-count="1.5">1,5</span><span class="metric-unit"> млн ₽</span></p><p>Максимальная выплата по программе «Земский доктор»</p></article>
+        <article data-reveal><p class="metric" aria-label="До сорока пяти тысяч рублей"><span data-count="45">45</span><span class="metric-unit"> тыс. ₽</span></p><p>Максимальная компенсация аренды для семей медработников в месяц</p></article>
+        <article data-reveal><p class="metric" aria-label="Семь мер поддержки"><span data-count="7">7</span></p><p>Мер поддержки при трудоустройстве</p></article>
+      </div>
+    </section>
+
+    <section class="support section" id="support" aria-labelledby="support-title">
+      <div class="shell">
+        <div class="two-col section-head" data-reveal>
+          <p class="eyebrow">Меры поддержки</p>
+          <h2 id="support-title" class="head-note">Поддержка на новом месте.<br><em>Для разных этапов карьеры.</em></h2>
+        </div>
+        <div class="support-layout">
+          <nav class="support-nav" aria-label="Программы поддержки" data-lenis-prevent-horizontal>
+            <a href="#zem-doctor" aria-current="true"><svg class="nav-icon" aria-hidden="true"><use href="#icon-stethoscope"/></svg>Земский доктор</a>
+            <a href="#zem-feldsher"><svg class="nav-icon" aria-hidden="true"><use href="#icon-medkit"/></svg>Земский фельдшер</a>
+            <a href="#rent"><svg class="nav-icon" aria-hidden="true"><use href="#icon-key"/></svg>Компенсация аренды</a>
+            <a href="#mortgage"><svg class="nav-icon" aria-hidden="true"><use href="#icon-home"/></svg>Социальная ипотека</a>
+            <a href="#governor"><svg class="nav-icon" aria-hidden="true"><use href="#icon-wallet"/></svg>Губернаторская доплата</a>
+            <a href="#young"><svg class="nav-icon" aria-hidden="true"><use href="#icon-graduation"/></svg>Молодым специалистам</a>
+            <a href="#friend"><svg class="nav-icon" aria-hidden="true"><use href="#icon-people"/></svg>Приведи друга</a>
+          </nav>
+          <div class="support-cards">
+            <article class="support-card" id="zem-doctor">
+              <div class="support-photo" data-reveal><img src="assets/support-documents.webp" alt="" width="1320" height="880" loading="lazy"></div>
+              <div class="support-body">
+                <div class="support-title"><h3>Земский доктор</h3><p class="support-value">до 1,5 млн ₽</p></div>
+                <p class="support-description">Единовременная выплата врачам, которые устраиваются в медучреждения малых городов и сельских населённых пунктов.</p>
+                <a class="button-tertiary" role="link" aria-disabled="true">Условия программы</a>
+              </div>
+            </article>
+            <article class="support-card" id="zem-feldsher">
+              <div class="support-photo" data-reveal><img src="assets/support-mid-career.webp" alt="" width="1320" height="880" loading="lazy"></div>
+              <div class="support-body">
+                <div class="support-title"><h3>Земский фельдшер</h3><p class="support-value">до 750 000 ₽</p></div>
+                <p class="support-description">Единовременная выплата для среднего медперсонала. Размер зависит от населённого пункта.</p>
+                <a class="button-tertiary" role="link" aria-disabled="true">Условия программы</a>
+              </div>
+            </article>
+            <article class="support-card" id="rent">
+              <div class="support-photo" data-reveal><img src="assets/support-relocation.webp" alt="" width="1320" height="880" loading="lazy"></div>
+              <div class="support-body">
+                <div class="support-title"><h3>Компенсация аренды</h3><p class="support-value">до 45 000 ₽</p></div>
+                <p class="support-description">Ежемесячная компенсация семьям медработников. Для остальных специалистов размер зависит от города.</p>
+                <a class="button-tertiary" role="link" aria-disabled="true">Условия компенсации</a>
+              </div>
+            </article>
+            <article class="support-card" id="mortgage">
+              <div class="support-photo" data-reveal><img src="assets/support-housing.webp" alt="" width="1320" height="880" loading="lazy"></div>
+              <div class="support-body">
+                <div class="support-title"><h3>Социальная ипотека</h3><p class="support-value">50% на первый взнос</p></div>
+                <p class="support-description">Регион перечисляет половину стоимости жилья как первый взнос и 10 лет компенсирует основной долг. Участник оплачивает проценты по кредиту.</p>
+                <a class="button-tertiary" role="link" aria-disabled="true">Условия программы</a>
+              </div>
+            </article>
+            <article class="support-card" id="governor">
+              <div class="support-photo" data-reveal><img src="assets/support-schedule.webp" alt="" width="1320" height="880" loading="lazy"></div>
+              <div class="support-body">
+                <div class="support-title"><h3>Губернаторская доплата</h3><p class="support-value">до 32 000 ₽</p></div>
+                <p class="support-description">Ежемесячная доплата участковым терапевтам, педиатрам и врачам общей практики.</p>
+                <a class="button-tertiary" role="link" aria-disabled="true">Условия доплаты</a>
+              </div>
+            </article>
+            <article class="support-card" id="young">
+              <div class="support-photo" data-reveal><img src="assets/support-early-career.webp" alt="" width="1320" height="880" loading="lazy"></div>
+              <div class="support-body">
+                <div class="support-title"><h3>Молодым специалистам</h3><p class="support-value">до 15 000 ₽</p></div>
+                <p class="support-description">Ежемесячная доплата молодым врачам. Для среднего медперсонала — 7 000 ₽.</p>
+                <a class="button-tertiary" role="link" aria-disabled="true">Условия доплаты</a>
+              </div>
+            </article>
+            <article class="support-card" id="friend">
+              <div class="support-photo" data-reveal><img src="assets/support-employment.webp" alt="" width="1320" height="880" loading="lazy"></div>
+              <div class="support-body">
+                <div class="support-title"><h3>«Приведи друга»</h3><p class="support-value">до 128 000 ₽</p></div>
+                <p class="support-description">Премия сотруднику за привлечение нового коллеги. Сумма зависит от специальности, категории и стажа кандидата.</p>
+                <a class="button-tertiary" role="link" aria-disabled="true">Условия программы</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jobs section" id="jobs" aria-labelledby="jobs-title">
+      <div class="job-track shell">
+        <div class="job-stage" aria-label="Подборка вакансий">
+          <div class="job-intro">
+            <p class="eyebrow">Вакансии</p>
+            <h2 id="jobs-title" class="section-title-compact">Вас уже ждут <em>в команде.</em></h2>
+            <p class="section-note">Выберите специальность и посмотрите, где вас ждут.</p>
+            <a href="#vacancy-catalog" class="button-tertiary">Все вакансии</a>
+          </div>
+          <div class="job-slides">
+            <article class="job-slide" data-job>
+              <div class="job-copy">
+                <p class="job-meta"><span class="job-location">Центральный район · Полный день</span> <span class="job-pay">от 160 000 ₽</span></p>
+                <h3><span class="job-line"><span>Врач-</span></span><span class="job-line"><em>терапевт</em></span></h3>
+                <p>Клиника на Литейном</p>
+                <div class="job-apply-mask"><button type="button" class="pill button-secondary" data-apply>Откликнуться</button></div>
+              </div>
+              <img src="assets/job-therapist.webp" alt="" width="960" height="1280" loading="lazy">
+            </article>
+            <article class="job-slide" data-job>
+              <div class="job-copy">
+                <p class="job-meta"><span class="job-location">Невский район · Полный день</span> <span class="job-pay">от 175 000 ₽</span></p>
+                <h3><span class="job-line"><span>Врач-</span></span><span class="job-line"><em>кардиолог</em></span></h3>
+                <p>Невский медицинский центр</p>
+                <div class="job-apply-mask"><button type="button" class="pill button-secondary" data-apply>Откликнуться</button></div>
+              </div>
+              <img src="assets/job-cardiologist.webp" alt="" width="960" height="1280" loading="lazy">
+            </article>
+            <article class="job-slide" data-job>
+              <div class="job-copy">
+                <p class="job-meta"><span class="job-location">Курортный район · Сменный график</span> <span class="job-pay">от 88 000 ₽</span></p>
+                <h3><span class="job-line"><span>Медицинская </span></span><span class="job-line"><em>сестра</em></span></h3>
+                <p>Клиника «Северный берег»</p>
+                <div class="job-apply-mask"><button type="button" class="pill button-secondary" data-apply>Откликнуться</button></div>
+              </div>
+              <img src="assets/job-nurse.webp" alt="" width="960" height="1280" loading="lazy">
+            </article>
+            <article class="job-slide" data-job>
+              <div class="job-copy">
+                <p class="job-meta"><span class="job-location">Центральный район · Полный день</span> <span class="job-pay">от 168 000 ₽</span></p>
+                <h3><span class="job-line"><span>Врач-</span></span><span class="job-line"><em>офтальмолог</em></span></h3>
+                <p>Клиника на Литейном</p>
+                <div class="job-apply-mask"><button type="button" class="pill button-secondary" data-apply>Откликнуться</button></div>
+              </div>
+              <img src="assets/job-ophthalmologist.webp" alt="" width="960" height="1280" loading="lazy">
+            </article>
+            <article class="job-slide" data-job>
+              <div class="job-copy">
+                <p class="job-meta"><span class="job-location">Калининский район · Полный день</span> <span class="job-pay">от 185 000 ₽</span></p>
+                <h3 class="job-heading-long"><span class="job-line"><span>Врач-</span></span><span class="job-line"><em>гастроэнтеролог</em></span></h3>
+                <p>Клиника «Гражданская»</p>
+                <div class="job-apply-mask"><button type="button" class="pill button-secondary" data-apply>Откликнуться</button></div>
+              </div>
+              <img src="assets/job-general.webp" alt="" width="960" height="1280" loading="lazy">
+            </article>
+            <article class="job-slide" data-job>
+              <div class="job-copy">
+                <p class="job-meta"><span class="job-location">Калининский район · Сменный график</span> <span class="job-pay">от 162 000 ₽</span></p>
+                <h3><span class="job-line"><span>Участковый </span></span><span class="job-line"><em>педиатр</em></span></h3>
+                <p>Клиника «Гражданская»</p>
+                <div class="job-apply-mask"><button type="button" class="pill button-secondary" data-apply>Откликнуться</button></div>
+              </div>
+              <img src="assets/job-pediatrician.webp" alt="" width="960" height="1280" loading="lazy">
+            </article>
+          </div>
+          <div class="job-controls" hidden>
+            <p class="job-index" aria-live="polite"><span class="job-index-mask"><span id="job-current">01</span></span><span aria-hidden="true">—</span><span class="job-index-total">06</span></p>
+            <div class="arrows"><button type="button" class="round arrow-plain" data-job-move="-1" aria-label="Предыдущая вакансия">←</button><button type="button" class="round arrow-plain" data-job-move="1" aria-label="Следующая вакансия">→</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinics" class="clinics section shell" aria-labelledby="clinic-title">
+      <div class="clinic-layout">
+        <div class="clinic-title">
+          <div data-reveal>
+            <p class="eyebrow">Ваш район. Ваша команда.</p>
+            <h2 id="clinic-title" class="section-title-compact">Работа <em>рядом с домом.</em></h2>
+            <p class="section-note">Познакомьтесь с медицинскими организациями и выберите, где вам удобнее работать.</p>
+            <a class="button-tertiary" role="link" aria-disabled="true">Все организации</a>
+          </div>
+        </div>
+        <div class="clinic-cards">
+          <article class="clinic-card" data-reveal>
+            <div class="clinic-photo"><img src="assets/spb-clinic-mariinsky.webp" alt="" width="1240" height="827" loading="lazy"></div>
+            <div class="clinic-card-copy"><p>Центральный район</p><h3>Клиника на Литейном</h3><a class="button-tertiary" href="#jobs" data-pick-job="0">Смотреть вакансии</a></div>
+          </article>
+          <article class="clinic-card" data-reveal>
+            <div class="clinic-photo"><img src="assets/spb-clinic-alexander.webp" alt="" width="1240" height="827" loading="lazy"></div>
+            <div class="clinic-card-copy"><p>Невский район</p><h3>Невский медицинский центр</h3><a class="button-tertiary" href="#jobs" data-pick-job="1">Смотреть вакансии</a></div>
+          </article>
+          <article class="clinic-card" data-reveal>
+            <div class="clinic-photo"><img src="assets/spb-clinic-kurortny.webp" alt="" width="1240" height="827" loading="lazy"></div>
+            <div class="clinic-card-copy"><p>Курортный район</p><h3>Клиника «Северный берег»</h3><a class="button-tertiary" href="#jobs" data-pick-job="2">Смотреть вакансии</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section" id="process" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="section-head process-head" data-reveal>
+          <p class="eyebrow">Как откликнуться</p>
+          <h2 id="process-title" class="section-title-compact">От знакомства <em>до отклика.</em></h2>
+        </div>
+        <div class="steps-layout">
+          <nav class="step-nav" aria-label="Шаги отклика">
+            <a href="#step-choose" aria-current="true"><svg class="nav-icon" aria-hidden="true"><use href="#icon-search"/></svg><span>Выберите вакансию</span></a>
+            <a href="#step-resume"><svg class="nav-icon" aria-hidden="true"><use href="#icon-document"/></svg><span>Подготовьте резюме</span></a>
+            <a href="#step-apply"><svg class="nav-icon" aria-hidden="true"><use href="#icon-send"/></svg><span>Оставьте заявку</span></a>
+          </nav>
+          <div class="step-cards">
+            <article class="step" id="step-choose" data-reveal><img src="assets/process-choose.webp" alt="" width="960" height="1280" loading="lazy"><div class="step-copy"><p class="step-label">Выберите вакансию</p><h3>Найдите свою команду</h3><p>Выберите специальность, район и подходящий график. Уточните условия у работодателя.</p><a class="button-tertiary" href="#jobs">К вакансиям</a></div></article>
+            <article class="step" id="step-resume" data-reveal><img src="assets/process-resume.webp" alt="" width="960" height="1280" loading="lazy"><div class="step-copy"><p class="step-label">Подготовьте резюме</p><h3>Расскажите о своём опыте</h3><p>Укажите специальность, стаж и удобный способ связи. Посмотрите, как его принимает работодатель.</p></div></article>
+            <article class="step" id="step-apply" data-reveal><img src="assets/process-apply.webp" alt="" width="960" height="1280" loading="lazy"><div class="step-copy"><p class="step-label">Оставьте заявку</p><h3>Свяжитесь с кадровой службой</h3><p>К заявке нужно приложить резюме. В прототипе отправка отключена.</p><a class="button-tertiary" href="#contact">К контактам</a></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="places section" aria-labelledby="places-title">
+      <div class="shell">
+        <div class="places-head section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Районы Санкт-Петербурга</p>
+            <h2 id="places-title" class="section-title-compact">Выберите <em>свой район.</em></h2>
+            <p class="section-note">Найдите вакансии в удобном районе Санкт-Петербурга.</p>
+          </div>
+          <div class="places-controls">
+            <div class="city-search" role="search" aria-label="Поиск по галерее" hidden>
+              <label for="city-query" class="visually-hidden">Найти район</label>
+              <input id="city-query" class="rounded-input" type="search" placeholder="Найти район" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-results" autocomplete="off">
+              <div class="city-search-panel" hidden>
+                <ul id="city-results" role="listbox" data-lenis-prevent-vertical aria-label="Районы"></ul>
+                <p class="city-no-results" role="status"></p>
+              </div>
+            </div>
+            <div class="arrows places-arrows" role="group" aria-label="Управление галереей">
+              <button class="round arrow-plain" type="button" data-city-move="-1" aria-label="Предыдущий район" aria-controls="places-track">←</button>
+              <button class="round arrow-plain" type="button" data-city-move="1" aria-label="Следующий район" aria-controls="places-track">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="places-track" id="places-track" tabindex="0" role="region" aria-label="Галерея районов" data-lenis-prevent-horizontal>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Центральный район" aria-label="Смотреть вакансии. Центральный район" aria-current="true">
+            <div class="place-photo"><img src="assets/spb-district-central.webp" alt="Аничков мост через Фонтанку" width="1440" height="960" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Центральный район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Невский район" aria-label="Смотреть вакансии. Невский район">
+            <div class="place-photo"><img src="assets/spb-district-nevsky.webp" alt="Володарский мост через Неву" width="1440" height="960" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Невский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Курортный район" aria-label="Смотреть вакансии. Курортный район">
+            <div class="place-photo"><img src="assets/spb-district-kurortny.webp" alt="Парк Дубки в Сестрорецке" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Курортный район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Калининский район" aria-label="Смотреть вакансии. Калининский район">
+            <div class="place-photo"><img src="assets/spb-district-kalininsky.webp" alt="Муринский парк" width="1440" height="960" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Калининский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Адмиралтейский район" aria-label="Смотреть вакансии. Адмиралтейский район">
+            <div class="place-photo"><img src="assets/spb-district-admiralteysky.webp" alt="Исаакиевский собор" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Адмиралтейский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Василеостровский район" aria-label="Смотреть вакансии. Василеостровский район">
+            <div class="place-photo"><img src="assets/spb-district-vasileostrovsky.webp" alt="Стрелка Васильевского острова" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Василеостровский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Выборгский район" aria-label="Смотреть вакансии. Выборгский район">
+            <div class="place-photo"><img src="assets/spb-district-vyborgsky.webp" alt="Сампсониевский собор" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Выборгский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Кировский район" aria-label="Смотреть вакансии. Кировский район">
+            <div class="place-photo"><img src="assets/spb-district-kirovsky.webp" alt="Скульптуры Нарвских триумфальных ворот" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Кировский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Колпинский район" aria-label="Смотреть вакансии. Колпинский район">
+            <div class="place-photo"><img src="assets/spb-district-kolpinsky.webp" alt="Троицкий собор и река Ижора в Колпине" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Колпинский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Красногвардейский район" aria-label="Смотреть вакансии. Красногвардейский район">
+            <div class="place-photo"><img src="assets/spb-district-krasnogvardeysky.webp" alt="Большеохтинский мост" width="900" height="600" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Красногвардейский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Красносельский район" aria-label="Смотреть вакансии. Красносельский район">
+            <div class="place-photo"><img src="assets/spb-district-krasnoselsky.webp" alt="Дудергофские высоты" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Красносельский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Кронштадтский район" aria-label="Смотреть вакансии. Кронштадтский район">
+            <div class="place-photo"><img src="assets/spb-district-kronshtadtsky.webp" alt="Морской Никольский собор на Якорной площади" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Кронштадтский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Московский район" aria-label="Смотреть вакансии. Московский район">
+            <div class="place-photo"><img src="assets/spb-district-moskovsky.webp" alt="Дом Советов на Московской площади" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Московский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Петроградский район" aria-label="Смотреть вакансии. Петроградский район">
+            <div class="place-photo"><img src="assets/spb-district-petrogradsky.webp" alt="Петропавловская крепость" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Петроградский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Петродворцовый район" aria-label="Смотреть вакансии. Петродворцовый район">
+            <div class="place-photo"><img src="assets/spb-district-petrodvortsovy.webp" alt="Большой Петергофский дворец" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Петродворцовый район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Приморский район" aria-label="Смотреть вакансии. Приморский район">
+            <div class="place-photo"><img src="assets/spb-district-primorsky.webp" alt="Лахта-центр" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Приморский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Пушкинский район" aria-label="Смотреть вакансии. Пушкинский район">
+            <div class="place-photo"><img src="assets/spb-district-pushkinsky.webp" alt="Екатерининский дворец в Пушкине" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Пушкинский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+          <a class="place" href="#vacancy-catalog" data-vacancy-district="Фрунзенский район" aria-label="Смотреть вакансии. Фрунзенский район">
+            <div class="place-photo"><img src="assets/spb-district-frunzensky.webp" alt="Парк Интернационалистов" width="960" height="640" loading="lazy"></div>
+            <div class="place-caption"><span class="place-name">Фрунзенский район</span><span class="button-tertiary" aria-hidden="true">Смотреть вакансии</span></div>
+          </a>
+        </div>
+        <details class="photo-credits">
+          <summary>Авторы фотографий</summary>
+          <ul>
+            <li>Аничков мост через Фонтанку — Florstein · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Anichkov_Bridge_SPB.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Володарский мост через Неву — GAlexandrova · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:029._St._Petersburg._Volodarsky_bridge.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Парк Дубки в Сестрорецке — Bogdanov-62 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Dubky_Park_in_Sestroretsk_1.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Муринский парк — Александровы АГ · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:0985Ca._St._Petersburg._Murinsky_Park.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Исаакиевский собор — Florstein ( Telegram: WikiPhoto.Space ) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Saint_Isaac%27s_Cathedral_in_SPB.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Стрелка Васильевского острова — A.Savin · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Spb_06-2017_img04_Spit_of_Vasilievsky_Island.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Сампсониевский собор — Modelena · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%BF%D1%81%D0%BE%D0%BD%D0%B8%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%B2_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B5.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Скульптуры Нарвских триумфальных ворот — Ivonna Nowicka · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:FR_Petersburg%2C_Narwskije_Worota_1827-34%2C_2013.08.23%2C_fot._I._Nowicka_%28150%29_corr.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Троицкий собор и река Ижора в Колпине — Андрей Крижановский · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Troitsky-sobor_Izhora_river_and_Bridge.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Большеохтинский мост — Vlad&amp;Mirom · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%28%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%D0%BE%D1%85%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%29_%D0%9F%D0%B5%D1%82%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Дудергофские высоты — Victor Gleim · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Duderhof_Heights_-_Panoramic_North-West.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Морской Никольский собор на Якорной площади — SaninAl · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%BE%D0%BD%D1%88%D1%82%D0%B0%D0%B4%D1%82._%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%D0%BD%D0%B0_%D0%AF%D0%BA%D0%BE%D1%80%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Дом Советов на Московской площади — Florstein ( Telegram: WikiPhoto.Space ) · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:House_of_Soviets_SPB.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Петропавловская крепость — Godot13 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Peter_and_Paul_Fortress_02.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Большой Петергофский дворец — Godot13 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Peterhof_Palace.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Лахта-центр — Anton Galakhov · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D1%85%D1%82%D0%B0_%D1%86%D0%B5%D0%BD%D1%82%D1%80_2021.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Екатерининский дворец в Пушкине — Alexander2018 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B5_%D0%A1%D0%B5%D0%BB%D0%BE._%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86_1.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>Парк Интернационалистов — Александровы АГ · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:0057Ga._%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3._%D0%9F%D0%B0%D1%80%D0%BA_%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%B2.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+          </ul>
+          <p>Фотографии кадрированы и сохранены в WebP.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="formats" id="formats" aria-labelledby="formats-title">
+      <div class="formats-intro">
+        <div class="formats-head shell">
+          <p class="eyebrow">Форматы работы</p>
+          <h2 id="formats-title">Работа в&nbsp;вашем <em>ритме.</em></h2>
+        </div>
+      </div>
+      <div class="formats-content">
+        <div class="vacancy-stage">
+          <section class="vacancy-panel shell" id="vacancy-catalog" aria-labelledby="vacancy-catalog-title">
+            <h2 id="vacancy-catalog-title">Вас уже ждут в команде</h2>
+            <form class="vacancy-filters" role="search" aria-label="Поиск вакансий">
+              <div class="vacancy-field">
+                <label class="visually-hidden" for="vacancy-query">Специальность</label>
+                <input type="search" id="vacancy-query" placeholder="Введите специальность" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vacancy-specialties" autocomplete="off">
+                <ul class="vacancy-options" id="vacancy-specialties" role="listbox" aria-label="Специальности" data-lenis-prevent-vertical hidden></ul>
+              </div>
+              <div class="vacancy-field">
+                <label class="visually-hidden" id="vacancy-city-label" for="vacancy-city">Район</label>
+                <button type="button" id="vacancy-city" role="combobox" aria-labelledby="vacancy-city-label vacancy-city-value" aria-expanded="false" aria-controls="vacancy-cities"><span id="vacancy-city-value">Все районы</span></button>
+                <ul class="vacancy-options" id="vacancy-cities" role="listbox" aria-label="Районы" data-lenis-prevent-vertical hidden></ul>
+              </div>
+              <div class="vacancy-field">
+                <label class="visually-hidden" id="vacancy-schedule-label" for="vacancy-schedule">График</label>
+                <button type="button" id="vacancy-schedule" role="combobox" aria-labelledby="vacancy-schedule-label vacancy-schedule-value" aria-expanded="false" aria-controls="vacancy-schedules"><span id="vacancy-schedule-value">Любой график</span></button>
+                <ul class="vacancy-options" id="vacancy-schedules" role="listbox" aria-label="Графики работы" data-lenis-prevent-vertical hidden></ul>
+              </div>
+              <button class="pill button-primary" type="submit">Посмотреть вакансии</button>
+            </form>
+            <div class="vacancy-controls">
+              <div class="vacancy-summary">
+                <p class="vacancy-count" id="vacancy-count" tabindex="-1" aria-live="polite" aria-atomic="true"></p>
+                <button class="vacancy-reset" type="button" hidden>Сбросить фильтры</button>
+              </div>
+              <div class="arrows vacancy-pagination" role="group" aria-label="Листать вакансии" hidden>
+                <button class="round arrow-plain" type="button" data-vacancy-move="-1" aria-label="Предыдущая вакансия" aria-controls="vacancy-results">←</button>
+                <button class="round arrow-plain" type="button" data-vacancy-move="1" aria-label="Следующая вакансия" aria-controls="vacancy-results">→</button>
+              </div>
+            </div>
+            <p class="vacancy-empty" hidden>Попробуйте другую специальность или измените район и график.</p>
+            <ul class="vacancy-results" id="vacancy-results" role="list" data-lenis-prevent-horizontal></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section shell" id="faq" aria-labelledby="faq-title">
+      <div class="faq-intro" data-reveal>
+        <p class="eyebrow">Вопросы и ответы</p>
+        <h2 id="faq-title" class="section-title-compact">Частые<br><em>вопросы.</em></h2>
+      </div>
+      <div class="questions" data-reveal>
+        <details name="career-faq"><summary><span>Как откликнуться на вакансию?</span></summary><div class="faq-answer"><p>Нажмите «Откликнуться» в карточке, чтобы увидеть следующий шаг. В прототипе отправка отключена. <a href="#step-apply">Подробнее о заявке</a>.</p></div></details>
+        <details name="career-faq"><summary><span>Где узнать условия работы и размер оплаты?</span></summary><div class="faq-answer"><p>Посмотрите условия в карточке вакансии. График и итоговую оплату можно обсудить с кадровой службой.</p></div></details>
+        <details name="career-faq"><summary><span>Как подать заявку на программу «Земский доктор»?</span></summary><div class="faq-answer"><p>Откройте <a href="#zem-doctor">карточку программы</a> и уточните, какие документы потребуются для участия.</p></div></details>
+        <details name="career-faq"><summary><span>Можно ли получить компенсацию аренды при переезде?</span></summary><div class="faq-answer"><p>Посмотрите <a href="#rent">условия компенсации аренды</a> и уточните детали при трудоустройстве.</p></div></details>
+        <details name="career-faq"><summary><span>К кому обратиться, если не нашлось вакансии?</span></summary><div class="faq-answer"><p><a href="#contact">Свяжитесь с кадровой службой</a>, чтобы обсудить подходящие варианты.</p></div></details>
+      </div>
+      <div class="faq-help" data-reveal>
+        <img src="assets/faq-recruiter.webp" alt="" width="320" height="320" loading="lazy">
+        <h3>Нужна помощь?</h3>
+        <p>Спросите об отклике и условиях работы у кадровой службы.</p>
+        <a href="#contact" class="pill button-primary">Задать вопрос</a>
+      </div>
+    </section>
+
+    <section class="news section" id="news" aria-labelledby="news-title">
+      <div class="shell">
+        <div class="news-head section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Новости медучреждений</p>
+            <h2 id="news-title" class="section-title-compact">Что нового<br><em>в больницах.</em></h2>
+          </div>
+          <div class="news-intro">
+            <p>Обновление отделений, новое оборудование и события в медицинских организациях города.</p>
+            <a class="button-tertiary" role="link" aria-disabled="true">Все новости</a>
+          </div>
+        </div>
+        <div class="news-grid">
+          <a class="news-item" role="link" aria-disabled="true" data-reveal><div class="news-photo"><img src="assets/spb-news-careers.webp" alt="" width="1240" height="827" loading="lazy"></div><p>Клиника на Литейном</p><h3>Клиника рассказала о новых вакансиях на ярмарке</h3></a>
+          <a class="news-item" role="link" aria-disabled="true" data-reveal><div class="news-photo"><img src="assets/spb-news-building.webp" alt="" width="1240" height="827" loading="lazy"></div><p>Клиника «Гражданская»</p><h3>В клинике планируют открыть диагностический корпус</h3></a>
+          <a class="news-item" role="link" aria-disabled="true" data-reveal><div class="news-photo"><img src="assets/spb-news-screening.webp" alt="" width="1240" height="827" loading="lazy"></div><p>Клиника «Северный берег»</p><h3>На дне профилактики проверили уровень глюкозы</h3></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="contact-scene">
+      <figure class="contact-model">
+        <div class="hero-art">
+          <img src="assets/acrylic-cross.webp" alt="" width="800" height="800" loading="lazy">
+          <div class="hero-viewer" data-model="cross" role="region" aria-label="Интерактивная модель медицинского креста" aria-describedby="heart-keys">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner" data-reveal>
+        <h2 id="contact-title">Ждём вас<br><em>в нашей команде.</em></h2>
+        <p>Это прототип сайта. Вакансии и выплаты вымышлены, приём заявок отключён.</p>
+        <a class="pill button-primary button-primary-light" role="link" aria-disabled="true">Открыть форму заявки</a>
+        <div class="contact-notes" aria-hidden="true">
+          <span class="contact-note contact-note-apply">Начнём с заявки?</span>
+          <span class="contact-note contact-note-help">Мы на связи</span>
+        </div>
+      </div>
+    </section>
+    <div class="footer-navigation shell">
+      <div class="footer-nav-row">
+        <a class="footer-contact footer-phone button-tertiary" role="link" aria-disabled="true">+7 812 000-00-00</a>
+        <nav aria-label="Навигация в подвале"><a href="#support">Меры поддержки</a><a href="#jobs">Вакансии</a><a href="#clinics">Медорганизации</a><a href="#news">Новости</a></nav>
+        <a class="footer-contact footer-email button-tertiary" role="link" aria-disabled="true">team@example.org</a>
+      </div>
+      <div class="footer-legal">
+        <a class="footer-policy" role="link" aria-disabled="true">Политика конфиденциальности</a>
+        <a class="brand" href="#top" aria-label="Медицина Санкт-Петербурга, главная"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Медицина<br>Санкт-Петербурга</span></a>
+        <small>Дизайн-концепт · Артём Кузин, 2026</small>
+      </div>
+    </div>
+  </footer>
+
+  <svg class="nav-icons" width="0" height="0" aria-hidden="true">
+    <symbol id="icon-stethoscope" viewBox="0 0 24 24"><path d="M5 3H3v5a5 5 0 0 0 10 0V3h-2M8 13v2a5 5 0 0 0 10 0v-2"/><circle cx="18" cy="11" r="2"/></symbol>
+    <symbol id="icon-medkit" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m-4 4v5m-2.5-2.5h5"/></symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><path d="m11 12 8 8 2-2m-5-1 2-2"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-6h4v6"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3M3 6v12a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3m-1-4h-4a2 2 0 0 0 0 4h5v-4Z"/></symbol>
+    <symbol id="icon-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v2"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Zm8 0v5h4m-9 4h6m-6 4h6"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3.5-7.5Zm7.5 3.5L21 3"/></symbol>
+  </svg>
+
+  <script type="application/json" id="vacancy-catalog-data">
+    [
+      {"slide":0,"schedule":"full"},
+      {"slide":1,"schedule":"full"},
+      {"slide":2,"schedule":"shift"},
+      {"slide":3,"schedule":"full"},
+      {"slide":4,"schedule":"full"},
+      {"slide":5,"schedule":"shift"},
+      {"title":"Врач-кардиолог","city":"Центральный район","institution":"Клиника на Литейном","schedule":"full","salary":"от 175 000 ₽"},
+      {"title":"Медицинская сестра","city":"Невский район","institution":"Невский медицинский центр","schedule":"shift","salary":"от 88 000 ₽"},
+      {"title":"Врач-офтальмолог","city":"Невский район","institution":"Невский медицинский центр","schedule":"full","salary":"от 168 000 ₽"},
+      {"title":"Врач-офтальмолог","city":"Курортный район","institution":"Клиника «Северный берег»","schedule":"full","salary":"от 168 000 ₽"},
+      {"title":"Врач-невролог","city":"Курортный район","institution":"Клиника «Северный берег»","schedule":"full","salary":"от 170 000 ₽"},
+      {"title":"Врач-офтальмолог","city":"Калининский район","institution":"Клиника «Гражданская»","schedule":"full","salary":"от 168 000 ₽"},
+      {"title":"Врач-невролог","city":"Адмиралтейский район","institution":"Клиника «Адмиралтейская»","schedule":"full","salary":"от 170 000 ₽"},
+      {"title":"Фельдшер","city":"Адмиралтейский район","institution":"Клиника «Адмиралтейская»","schedule":"shift","salary":"от 95 000 ₽"},
+      {"title":"Фельдшер","city":"Василеостровский район","institution":"Клиника на Стрелке","schedule":"shift","salary":"от 95 000 ₽"},
+      {"title":"Врач-педиатр","city":"Василеостровский район","institution":"Клиника на Стрелке","schedule":"full","salary":"от 162 000 ₽"},
+      {"title":"Врач-педиатр","city":"Выборгский район","institution":"Медицинский центр на Сампсониевском","schedule":"full","salary":"от 162 000 ₽"},
+      {"title":"Врач ультразвуковой диагностики","city":"Выборгский район","institution":"Медицинский центр на Сампсониевском","schedule":"shift","salary":"от 178 000 ₽"},
+      {"title":"Врач ультразвуковой диагностики","city":"Кировский район","institution":"Клиника «Стачек»","schedule":"shift","salary":"от 178 000 ₽"},
+      {"title":"Врач функциональной диагностики","city":"Кировский район","institution":"Клиника «Стачек»","schedule":"full","salary":"от 165 000 ₽"},
+      {"title":"Врач функциональной диагностики","city":"Колпинский район","institution":"Клиника «Ижора»","schedule":"full","salary":"от 165 000 ₽"},
+      {"title":"Медицинский брат","city":"Колпинский район","institution":"Клиника «Ижора»","schedule":"shift","salary":"от 92 000 ₽"},
+      {"title":"Медицинский брат","city":"Красногвардейский район","institution":"Медицинский центр «Охта»","schedule":"shift","salary":"от 92 000 ₽"},
+      {"title":"Врач-эндокринолог","city":"Красногвардейский район","institution":"Медицинский центр «Охта»","schedule":"full","salary":"от 172 000 ₽"},
+      {"title":"Врач-эндокринолог","city":"Красносельский район","institution":"Клиника «Дудергоф»","schedule":"full","salary":"от 172 000 ₽"},
+      {"title":"Врач-хирург","city":"Красносельский район","institution":"Клиника «Дудергоф»","schedule":"shift","salary":"от 190 000 ₽"},
+      {"title":"Врач-хирург","city":"Кронштадтский район","institution":"Клиника «Котлин»","schedule":"shift","salary":"от 190 000 ₽"},
+      {"title":"Врач общей практики","city":"Кронштадтский район","institution":"Клиника «Котлин»","schedule":"full","salary":"от 165 000 ₽"},
+      {"title":"Врач общей практики","city":"Московский район","institution":"Медицинский центр «Южный»","schedule":"full","salary":"от 165 000 ₽"},
+      {"title":"Лаборант","city":"Московский район","institution":"Медицинский центр «Южный»","schedule":"shift","salary":"от 90 000 ₽"},
+      {"title":"Лаборант","city":"Петроградский район","institution":"Клиника на Кронверкском","schedule":"shift","salary":"от 90 000 ₽"},
+      {"title":"Врач-терапевт","city":"Петроградский район","institution":"Клиника на Кронверкском","schedule":"full","salary":"от 160 000 ₽"},
+      {"title":"Врач-терапевт","city":"Петродворцовый район","institution":"Клиника «Петергоф»","schedule":"full","salary":"от 160 000 ₽"},
+      {"title":"Врач-кардиолог","city":"Петродворцовый район","institution":"Клиника «Петергоф»","schedule":"full","salary":"от 175 000 ₽"},
+      {"title":"Врач-кардиолог","city":"Приморский район","institution":"Медицинский центр «Приморье»","schedule":"full","salary":"от 175 000 ₽"},
+      {"title":"Медицинская сестра","city":"Приморский район","institution":"Медицинский центр «Приморье»","schedule":"shift","salary":"от 88 000 ₽"},
+      {"title":"Медицинская сестра","city":"Пушкинский район","institution":"Клиника «София»","schedule":"shift","salary":"от 88 000 ₽"},
+      {"title":"Врач-офтальмолог","city":"Пушкинский район","institution":"Клиника «София»","schedule":"full","salary":"от 168 000 ₽"},
+      {"title":"Врач-офтальмолог","city":"Фрунзенский район","institution":"Клиника «Волковская»","schedule":"full","salary":"от 168 000 ₽"},
+      {"title":"Врач-невролог","city":"Фрунзенский район","institution":"Клиника «Волковская»","schedule":"full","salary":"от 170 000 ₽"}
+    ]
+  </script>
+
+  <template id="vacancy-card-template">
+    <li class="vacancy-card">
+      <p class="vacancy-city"></p>
+      <h3></h3>
+      <p class="vacancy-institution"></p>
+      <p class="vacancy-schedule"></p>
+      <p class="vacancy-salary"></p>
+    </li>
+  </template>
+
+  <dialog class="apply-dialog" id="apply-dialog" aria-labelledby="apply-title" data-lenis-prevent>
+    <form method="dialog"><button type="submit" class="round dialog-close" aria-label="Закрыть">×</button></form>
+    <p class="eyebrow">Отклик на вакансию</p>
+    <h2 id="apply-title"></h2>
+    <p>Это демонстрация интерфейса. Вакансия вымышленная, отправка резюме отключена.</p>
+    <div class="dialog-actions"><a class="pill button-primary" role="link" aria-disabled="true">Написать в кадровую службу</a><a class="button-tertiary" role="link" aria-disabled="true">К форме заявки</a></div>
+  </dialog>
+</body>
+</html>
